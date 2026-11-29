@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | Build Your Own Bite</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="cart-page">
+    <header class="site-header cart-header">
+        <a class="brand" href="index.html" aria-label="Build Your Own Bite home">
+            <img src="images/LOGO.png" alt="Build Your Own Bite logo" class="site-logo">
+            <span class="brand-name">Build Your Own Bite</span>
+        </a>
+        <nav class="cart-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a class="active" href="cart.html" aria-current="page">Cart</a>
+            <a href="about.html">About Us</a>
+        </nav>
+    </header>
+
+    <main class="cart-main">
+        <div class="cart-heading">
+            <div>
+                <p class="cart-eyebrow">YOUR ORDER</p>
+                <h1 id="cart-title">Shopping Cart</h1>
+            </div>
+            <a id="continue-shopping" class="continue-shopping" href="order.html">Continue Shopping</a>
+        </div>
+
+        <div class="cart-layout">
+            <section class="cart-items-panel" aria-label="Cart items">
+                <div id="cart-items"></div>
+            </section>
+
+            <aside class="cart-summary" aria-label="Order summary">
+                <h2>Order Summary</h2>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <strong id="cart-subtotal">₱0</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Order type</span>
+                    <strong id="cart-order-type">Not selected</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Payment</span>
+                    <strong id="cart-payment">Not selected</strong>
+                </div>
+                <div id="cart-address-row" class="summary-row" hidden>
+                    <span>Delivery address</span>
+                    <strong id="cart-address"></strong>
+                </div>
+                <div class="summary-total">
+                    <span>Total</span>
+                    <strong id="cart-total">₱0</strong>
+                </div>
+                <fieldset class="payment-options">
+                    <legend>Payment Method</legend>
+                    <label id="cod-option" hidden>
+                        <input type="radio" name="cart-payment" value="cod">
+                        Cash on Delivery (COD)
+                    </label>
+                    <label id="cash-option" hidden>
+                        <input type="radio" name="cart-payment" value="cash">
+                        Cash
+                    </label>
+                    <label>
+                        <input type="radio" name="cart-payment" value="online">
+                        Online Payment
+                    </label>
+                </fieldset>
+                <p id="checkout-message" class="checkout-message" role="alert"></p>
+                <button type="button" id="checkout-button" class="checkout-button">Place Order</button>
+            </aside>
+        </div>
+
+        <section id="order-confirmation" class="order-confirmation" aria-labelledby="confirmation-title" hidden>
+            <h2 id="confirmation-title">Order placed successfully!</h2>
+            <p>Thank you! Here is your order summary.</p>
+            <div id="confirmation-items" class="confirmation-items"></div>
+            <dl class="confirmation-details">
+                <div>
+                    <dt>Order type</dt>
+                    <dd id="confirmation-order-type"></dd>
+                </div>
+                <div>
+                    <dt>Payment</dt>
+                    <dd id="confirmation-payment"></dd>
+                </div>
+                <div id="confirmation-address-row" hidden>
+                    <dt>Delivery address</dt>
+                    <dd id="confirmation-address"></dd>
+                </div>
+                <div class="confirmation-total">
+                    <dt>Total</dt>
+                    <dd id="confirmation-total"></dd>
+                </div>
+            </dl>
+            <a class="continue-shopping" href="order.html">Place another order</a>
+        </section>
+    </main>
+
+    <script src="cart.js"></script>
+</body>
+</html>

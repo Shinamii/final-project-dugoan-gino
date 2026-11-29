@@ -10,17 +10,14 @@ order type" and the order is not submitted.
 
 ### Feature: Meal Customization
 US2: Customize my meal
-- AC2.1: Given I am on the Order page, when I view the noodle varieties, then I 
-see Buldak Original, Buldak Carbonara, 
-and Chapagetti, and only one noodle variety can be selected at a time. Unavailable noodle varieties are marked as "Out 
-of Stock" and cannot be selected.
+- AC2.1: Given I am on the Order page, when I view the noodle varieties, then I see 7 noodle varieties, each with an image, name, description and price, and only one can be selected at a time. Unavailable varieties are marked "Out of Stock" and cannot be selected.
 
 - AC2.2: Given I select a noodle that allows spice customization (Buldak Original or Buldak Carbonara), when I view the 
 spice level options, then I see Mild, Medium, Hot, Extra Hot, and Extreme, and only one can be selected at a time. If I 
 select Chapagetti, the spice level options are disabled.
 
 - AC2.3: Given I am on the Order page, when I view the top of the page, then I 
-see three categories (Noodles, Drinks, Desserts), each with an image and a label. 
+see three categories (Noodles, Drinks, Desserts), each with a label. 
 When I click one, then its items are shown.
 
 ### Feature: Payment Method Selection

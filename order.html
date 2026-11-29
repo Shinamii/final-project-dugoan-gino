@@ -9,29 +9,31 @@
 </head>
 <body class="order-page">
 
-    <header class="site-header">
-    <img src="images/LOGO.png" alt="Build Your Own Bite logo" class="site-logo">
-    <span class="brand-name">Build Your Own Bite</span>
-</header>
+    <div class="order-sticky-wrap">
+        <header class="site-header">
+            <a class="brand" href="index.html" aria-label="Build Your Own Bite home">
+                <img src="images/LOGO.png" alt="Build Your Own Bite logo" class="site-logo">
+                <span class="brand-name">Build Your Own Bite</span>
+            </a>
+            <nav class="order-nav" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="cart.html">Cart</a>
+                <a href="about.html">About Us</a>
+            </nav>
+        </header>
 
-    <nav id="categories">
-
-        <button type="button" id="category-noodles" data-target="noodles">
-            <img src="images/noodles.jpeg" alt="Noodles">
-            <span>Noodles</span>
-        </button>
-
-        <button type="button" id="category-drinks" data-target="drinks">
-            <img src="images/drinks.jpeg" alt="Drinks">
-            <span>Drinks</span>
-        </button>
-
-        <button type="button" id="category-desserts" data-target="desserts">
-            <img src="images/dessert.jpeg" alt="Desserts">
-            <span>Desserts</span>
-        </button>
-
-    </nav>
+        <nav id="categories">
+            <button type="button" id="category-noodles" data-target="noodles">
+                <span>Noodles</span>
+            </button>
+            <button type="button" id="category-drinks" data-target="drinks">
+                <span>Drinks</span>
+            </button>
+            <button type="button" id="category-desserts" data-target="desserts">
+                <span>Desserts</span>
+            </button>
+        </nav>
+    </div>
 
     <main>
 
@@ -187,32 +189,32 @@
 
                 <div>
                     <input type="checkbox" id="egg" name="addon" value="egg">
-                    <label for="egg">Egg <span id="egg-stock"></span></label>
+                    <label for="egg">Egg <span class="option-price">₱15</span> <span id="egg-stock"></span></label>
                 </div>
 
                 <div>
                     <input type="checkbox" id="cheese" name="addon" value="cheese">
-                    <label for="cheese">Cheese <span id="cheese-stock"></span></label>
+                    <label for="cheese">Cheese <span class="option-price">₱20</span> <span id="cheese-stock"></span></label>
                 </div>
 
                 <div>
                     <input type="checkbox" id="ham" name="addon" value="ham">
-                    <label for="ham">Ham <span id="ham-stock"></span></label>
+                    <label for="ham">Ham <span class="option-price">₱25</span> <span id="ham-stock"></span></label>
                 </div>
 
                 <div>
                     <input type="checkbox" id="sausage" name="addon" value="sausage">
-                    <label for="sausage">Sausage <span id="sausage-stock"></span></label>
+                    <label for="sausage">Sausage <span class="option-price">₱25</span> <span id="sausage-stock"></span></label>
                 </div>
 
                 <div>
                     <input type="checkbox" id="corn" name="addon" value="corn">
-                    <label for="corn">Corn <span id="corn-stock"></span></label>
+                    <label for="corn">Corn <span class="option-price">₱15</span> <span id="corn-stock"></span></label>
                 </div>
 
                 <div>
                     <input type="checkbox" id="dumplings" name="addon" value="dumplings">
-                    <label for="dumplings">Dumplings <span id="dumplings-stock"></span></label>
+                    <label for="dumplings">Dumplings <span class="option-price">₱30</span> <span id="dumplings-stock"></span></label>
                 </div>
 
             </fieldset>
@@ -226,17 +228,17 @@
 
     <div>
         <input type="checkbox" id="iced-tea" name="drink" value="iced-tea">
-        <label for="iced-tea">Iced Tea <span id="iced-tea-stock"></span></label>
+        <label for="iced-tea">Iced Tea <span class="option-price">₱45</span> <span id="iced-tea-stock"></span></label>
     </div>
 
     <div>
         <input type="checkbox" id="cola" name="drink" value="cola">
-        <label for="cola">Cola <span id="cola-stock"></span></label>
+        <label for="cola">Cola <span class="option-price">₱40</span> <span id="cola-stock"></span></label>
     </div>
 
     <div>
         <input type="checkbox" id="bottled-water" name="drink" value="bottled-water">
-        <label for="bottled-water">Bottled Water <span id="bottled-water-stock"></span></label>
+        <label for="bottled-water">Bottled Water <span class="option-price">₱20</span> <span id="bottled-water-stock"></span></label>
     </div>
 </fieldset>
         </section>
@@ -248,52 +250,31 @@
 
     <div>
         <input type="checkbox" id="ice-cream" name="dessert" value="ice-cream">
-        <label for="ice-cream">Ice Cream <span id="ice-cream-stock"></span></label>
+        <label for="ice-cream">Ice Cream <span class="option-price">₱50</span> <span id="ice-cream-stock"></span></label>
     </div>
 
     <div>
         <input type="checkbox" id="leche-flan" name="dessert" value="leche-flan">
-        <label for="leche-flan">Leche Flan <span id="leche-flan-stock"></span></label>
+        <label for="leche-flan">Leche Flan <span class="option-price">₱55</span> <span id="leche-flan-stock"></span></label>
     </div>
 
     <div>
         <input type="checkbox" id="brownie" name="dessert" value="brownie">
-        <label for="brownie">Brownie <span id="brownie-stock"></span></label>
+        <label for="brownie">Brownie <span class="option-price">₱45</span> <span id="brownie-stock"></span></label>
     </div>
 </fieldset>
         </section>
 
-        <fieldset id="payment-section" hidden>
-    <legend>Choose your payment method</legend>
+        <div class="add-to-cart-area">
+            <p id="cart-message" role="alert"></p>
+            <button type="button" id="add-to-cart">Add to Cart</button>
+        </div>
 
-    <div id="cod-option" hidden>
-        <input type="radio" id="cod" name="payment" value="cod">
-        <label for="cod">Cash on Delivery (COD)</label>
-    </div>
-
-    <div id="cash-option" hidden>
-        <input type="radio" id="cash" name="payment" value="cash">
-        <label for="cash">Cash</label>
-    </div>
-
-    <div id="online-option">
-        <input type="radio" id="online" name="payment" value="online">
-        <label for="online">Online Payment</label>
-    </div>
-</fieldset>
-
-        <button type="button" id="place-order">Place Order</button>
-
-        <p id="message"></p>
-        <p id="order-summary"></p>
-        <p id="address-summary"></p>
-        <p id="addon-summary"></p>
-        <p id="noodle-summary"></p>
-        <p id="spice-summary"></p>
-        <p id="drink-summary"></p>
-        <p id="dessert-summary"></p>
-        <p id="payment-summary"></p>
     </main>
+
+    <footer class="order-footer">
+        <p>&copy; 2026 Build Your Own Bite. All rights reserved.</p>
+    </footer>
 
     <script src="script.js"></script>
 

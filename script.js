@@ -1,21 +1,113 @@
 
-const placeOrderButton = document.getElementById('place-order');
-const message = document.getElementById('message');
-const orderSummary = document.getElementById('order-summary');
 const addressSection = document.getElementById('address-section');
 const addressInput = document.getElementById('address');
-const addressSummary = document.getElementById('address-summary');
 const orderTypeRadios = document.querySelectorAll('input[name="orderType"]');
-const addonSummary = document.getElementById('addon-summary');
-const noodleSummary = document.getElementById('noodle-summary');
-const spiceSummary = document.getElementById('spice-summary');
-const dessertSummary = document.getElementById('dessert-summary');
-const drinkSummary = document.getElementById('drink-summary');
-const paymentSection = document.getElementById('payment-section');
-const codOption = document.getElementById('cod-option');
-const cashOption = document.getElementById('cash-option');
-const paymentRadios = document.querySelectorAll('input[name="payment"]');
-const paymentSummary = document.getElementById('payment-summary');
+const addToCartButton = document.getElementById('add-to-cart');
+const cartMessage = document.getElementById('cart-message');
+
+const productCatalog = {
+    'buldak-original': { name: 'Buldak 2X Spicy', price: 120, category: 'Noodles', image: 'images/Buldak 2.png' },
+    'buldak-carbonara': { name: 'Buldak Cheese', price: 130, category: 'Noodles', image: 'images/buldak cheese.png' },
+    'chapagetti': { name: 'Buldak Original', price: 110, category: 'Noodles', image: 'images/Buldak Original.png' },
+    'buldak-carbonara-original': { name: 'Buldak Carbonara', price: 130, category: 'Noodles', image: 'images/Buldak Carbonara.png' },
+    'buldak-jjajang': { name: 'Buldak Jjajang', price: 135, category: 'Noodles', image: 'images/Buldak Jjajang.png' },
+    'buldak-habanero-lime': { name: 'Buldak Habanero Lime', price: 140, category: 'Noodles', image: 'images/Buldak Habanero Lime.png' },
+    'buldak-stew-type': { name: 'Buldak Stew Type', price: 140, category: 'Noodles', image: 'images/Buldak Stew Type.png' },
+    'egg': { name: 'Egg', price: 15, category: 'Add-ons' },
+    'cheese': { name: 'Cheese', price: 20, category: 'Add-ons' },
+    'ham': { name: 'Ham', price: 25, category: 'Add-ons' },
+    'sausage': { name: 'Sausage', price: 25, category: 'Add-ons' },
+    'corn': { name: 'Corn', price: 15, category: 'Add-ons' },
+    'dumplings': { name: 'Dumplings', price: 30, category: 'Add-ons' },
+    'iced-tea': { name: 'Iced Tea', price: 45, category: 'Drinks' },
+    'cola': { name: 'Cola', price: 40, category: 'Drinks' },
+    'bottled-water': { name: 'Bottled Water', price: 20, category: 'Drinks' },
+    'ice-cream': { name: 'Ice Cream', price: 50, category: 'Desserts' },
+    'leche-flan': { name: 'Leche Flan', price: 55, category: 'Desserts' },
+    'brownie': { name: 'Brownie', price: 45, category: 'Desserts' }
+};
+
+function addSelectionToCart() {
+    const items = [];
+    const selectedNoodle = document.querySelector('input[name="noodle"]:checked');
+    if (selectedNoodle) {
+        const product = productCatalog[selectedNoodle.value];
+        items.push({ id: selectedNoodle.value, ...product, quantity: 1 });
+
+        const selectedSpice = document.querySelector('input[name="spice"]:checked');
+        if (selectedSpice) {
+            items[0].spice = spiceNames[selectedSpice.value];
+        }
+    }
+
+    document.querySelectorAll('input[name="addon"]:checked').forEach(function (input) {
+        const product = productCatalog[input.value];
+        items.push({ id: input.value, ...product, quantity: 1 });
+    });
+    document.querySelectorAll('input[name="drink"]:checked').forEach(function (input) {
+        const product = productCatalog[input.value];
+        items.push({ id: input.value, ...product, quantity: 1 });
+    });
+    document.querySelectorAll('input[name="dessert"]:checked').forEach(function (input) {
+        const product = productCatalog[input.value];
+        items.push({ id: input.value, ...product, quantity: 1 });
+    });
+
+    const selectedOrderType = document.querySelector('input[name="orderType"]:checked');
+    if (!selectedOrderType) {
+        cartMessage.textContent = 'Please select an order type.';
+        return;
+    }
+
+    if (!selectedNoodle) {
+        cartMessage.textContent = 'Please select a noodle.';
+        return;
+    }
+
+    const selectedSpice = document.querySelector('input[name="spice"]:checked');
+    if (spiceNoodles.includes(selectedNoodle.value) && !selectedSpice) {
+        cartMessage.textContent = 'Please select a spice level.';
+        return;
+    }
+
+    const address = selectedOrderType.value === 'delivery' ? addressInput.value.trim() : '';
+    if (selectedOrderType.value === 'delivery' && !address) {
+        cartMessage.textContent = 'Please enter your delivery address.';
+        addressInput.focus();
+        return;
+    }
+
+    const cart = JSON.parse(localStorage.getItem('cartItems') || '{"items":[],"orderType":"","address":"","payment":""}');
+    for (const item of items) {
+        const alreadyInCart = cart.items
+            .filter(function (cartItem) { return cartItem.id === item.id; })
+            .reduce(function (quantity, cartItem) { return quantity + cartItem.quantity; }, 0);
+        if (alreadyInCart + item.quantity > (stock[item.id] || 0)) {
+            cartMessage.textContent = 'Not enough stock for ' + item.name + '.';
+            return;
+        }
+
+        const existingItem = cart.items.find(function (cartItem) {
+            return cartItem.id === item.id && cartItem.spice === item.spice;
+        });
+        if (existingItem) {
+            existingItem.quantity += item.quantity;
+        } else {
+            cart.items.push(item);
+        }
+    }
+
+    cart.orderType = orderTypeNames[selectedOrderType.value];
+    cart.address = address;
+    localStorage.setItem('cartItems', JSON.stringify(cart));
+
+    document.querySelectorAll('input[name="noodle"], input[name="spice"], input[name="addon"], input[name="drink"], input[name="dessert"]').forEach(function (input) {
+        input.checked = false;
+    });
+    updateSpiceOptions();
+    cartMessage.textContent = 'Added to cart. You can choose another variety.';
+    cartMessage.classList.add('success');
+}
 
 const orderTypeNames = {
     'dine-in': 'Dine-in',
@@ -23,20 +115,33 @@ const orderTypeNames = {
     'delivery': 'Delivery'
 };
 
-const noodleStock = {
+const defaultStock = {
     'buldak-original': 10,
     'buldak-carbonara': 10,
-    'chapagetti': 10
-};
-
-const addonStock = {
+    'chapagetti': 10,
+    'buldak-carbonara-original': 10,
+    'buldak-jjajang': 10,
+    'buldak-habanero-lime': 10,
+    'buldak-stew-type': 10,
     'egg': 10,
     'cheese': 10,
     'ham': 10,
     'sausage': 10,
     'corn': 10,
-    'dumplings': 10
+    'dumplings': 10,
+    'iced-tea': 10,
+    'cola': 10,
+    'bottled-water': 10,
+    'ice-cream': 10,
+    'leche-flan': 10,
+    'brownie': 10
 };
+
+const stock = Object.assign({}, defaultStock, JSON.parse(localStorage.getItem('productStock') || '{}'));
+const noodleStock = stock;
+const addonStock = stock;
+const drinkStock = stock;
+const dessertStock = stock;
 
 const noodleNames = {
     'buldak-original': 'Buldak Original',
@@ -56,61 +161,52 @@ function updateAddonStock() {
     for (const key in addonStock) {
         const checkbox = document.getElementById(key);
         const stockSpan = document.getElementById(key + '-stock');
+        if (!checkbox) continue;
         const stock = addonStock[key];
 
         if (stock <= 0) {
             checkbox.checked = false;
             checkbox.disabled = true;
-            stockSpan.textContent = '(Out of Stock)';
+            if (stockSpan) stockSpan.textContent = '(Out of Stock)';
         } else {
             checkbox.disabled = false;
-            stockSpan.textContent = '(' + stock + ' left)';
+            if (stockSpan) stockSpan.textContent = '(' + stock + ' left)';
         }
     }
 }
-
-const drinkStock = {
-    'iced-tea': 10,
-    'cola': 10,
-    'bottled-water': 1
-};
 
 function updateDrinkStock() {
     for (const key in drinkStock) {
         const checkbox = document.getElementById(key);
         const stockSpan = document.getElementById(key + '-stock');
+        if (!checkbox) continue;
         const stock = drinkStock[key];
 
         if (stock <= 0) {
             checkbox.checked = false;
             checkbox.disabled = true;
-            stockSpan.textContent = '(Out of Stock)';
+            if (stockSpan) stockSpan.textContent = '(Out of Stock)';
         } else {
             checkbox.disabled = false;
-            stockSpan.textContent = '(' + stock + ' left)';
+            if (stockSpan) stockSpan.textContent = '(' + stock + ' left)';
         }
     }
 }
-
-const dessertStock = {
-    'ice-cream': 10,
-    'leche-flan': 10,
-    'brownie': 10
-};
 
 function updateDessertStock() {
     for (const key in dessertStock) {
         const checkbox = document.getElementById(key);
         const stockSpan = document.getElementById(key + '-stock');
+        if (!checkbox) continue;
         const stock = dessertStock[key];
 
         if (stock <= 0) {
             checkbox.checked = false;
             checkbox.disabled = true;
-            stockSpan.textContent = '(Out of Stock)';
+            if (stockSpan) stockSpan.textContent = '(Out of Stock)';
         } else {
             checkbox.disabled = false;
-            stockSpan.textContent = '(' + stock + ' left)';
+            if (stockSpan) stockSpan.textContent = '(' + stock + ' left)';
         }
     }
 }
@@ -143,15 +239,16 @@ function updateNoodleStock() {
     for (const key in noodleStock) {
         const radio = document.getElementById(key);
         const stockSpan = document.getElementById(key + '-stock');
+        if (!radio) continue;
         const stock = noodleStock[key];
 
         if (stock <= 0) {
             radio.checked = false;
             radio.disabled = true;
-            stockSpan.textContent = '(Out of Stock)';
+            if (stockSpan) stockSpan.textContent = '(Out of Stock)';
         } else {
             radio.disabled = false;
-            stockSpan.textContent = '(' + stock + ' left)';
+            if (stockSpan) stockSpan.textContent = '(' + stock + ' left)';
         }
     }
 }
@@ -161,220 +258,27 @@ updateNoodleStock();
 updateSpiceOptions();
 
 
-// Place Order button
-placeOrderButton.addEventListener('click', function () {
-    const selected = document.querySelector('input[name="orderType"]:checked');
-    const selectedNoodle = document.querySelector('input[name="noodle"]:checked');
-
-    // Order type required
-    if (selected === null) {
-        message.textContent = 'Please select an order type';
-        orderSummary.textContent = '';
-        addressSummary.textContent = '';
-        noodleSummary.textContent = '';
-        spiceSummary.textContent = '';
-        addonSummary.textContent = '';
-        drinkSummary.textContent = '';
-        dessertSummary.textContent = '';
-        paymentSummary.textContent = '';
-        return;
-    }
-
-    // Check delivery address
-    if (selected.value === 'delivery' && addressInput.value.trim() === '') {
-        message.textContent = 'Please enter your delivery address';
-        orderSummary.textContent = '';
-        addressSummary.textContent = '';
-        noodleSummary.textContent = '';
-        spiceSummary.textContent = '';
-        addonSummary.textContent = '';
-        drinkSummary.textContent = '';
-        dessertSummary.textContent = '';
-        paymentSummary.textContent = '';
-        return;
-    }
-
-    // Noodle required
-    if (selectedNoodle === null) {
-        message.textContent = 'Please select a noodle';
-        orderSummary.textContent = '';
-        addressSummary.textContent = '';
-        noodleSummary.textContent = '';
-        spiceSummary.textContent = '';
-        addonSummary.textContent = '';
-        drinkSummary.textContent = '';
-        dessertSummary.textContent = '';
-        paymentSummary.textContent = '';
-        return;
-    }
-
-    // Spice required for noodles that support it
-    const selectedSpice = document.querySelector('input[name="spice"]:checked');
-
-    if (spiceNoodles.includes(selectedNoodle.value) && selectedSpice === null) {
-        message.textContent = 'Please select a spice level';
-        orderSummary.textContent = '';
-        addressSummary.textContent = '';
-        noodleSummary.textContent = '';
-        spiceSummary.textContent = '';
-        addonSummary.textContent = '';
-        drinkSummary.textContent = '';
-        dessertSummary.textContent = '';
-        paymentSummary.textContent = '';
-        return;
-    }
-
-    // Payment method required
-    const selectedPayment = document.querySelector('input[name="payment"]:checked');
-
-    if (selectedPayment === null) {
-        message.textContent = 'Please select a payment method';
-        orderSummary.textContent = '';
-        addressSummary.textContent = '';
-        noodleSummary.textContent = '';
-        spiceSummary.textContent = '';
-        addonSummary.textContent = '';
-        drinkSummary.textContent = '';
-        dessertSummary.textContent = '';
-        paymentSummary.textContent = '';
-        return;
-    }
-
-    // Get selected add-ons
-    const selectedAddons = document.querySelectorAll('input[name="addon"]:checked');
-
-    // Show selected noodle
-    noodleSummary.textContent = 'Noodle: ' + noodleNames[selectedNoodle.value];
-
-    // Show selected spice level
-    if (selectedSpice !== null) {
-        spiceSummary.textContent = 'Spice level: ' + spiceNames[selectedSpice.value];
-    } else {
-        spiceSummary.textContent = '';
-    }
-
-    // Show selected add-ons
-    const addonNames = [];
-
-    selectedAddons.forEach(function (addon) {
-        addonNames.push(addon.value);
-    });
-
-    if (addonNames.length > 0) {
-        addonSummary.textContent = 'Add-ons: ' + addonNames.join(', ');
-    } else {
-        addonSummary.textContent = 'Add-ons: None';
-    }
-
-    // Reduce stock of every ticked add-on
-    selectedAddons.forEach(function (addon) {
-        addonStock[addon.value] = addonStock[addon.value] - 1;
-    });
-
-    updateAddonStock();
-
-    // Show selected drinks and reduce their stock
-    const selectedDrinks = document.querySelectorAll('input[name="drink"]:checked');
-    const drinkNames = [];
-
-    selectedDrinks.forEach(function (drink) {
-        drinkNames.push(drink.value);
-        drinkStock[drink.value] = drinkStock[drink.value] - 1;
-    });
-
-    if (drinkNames.length > 0) {
-        drinkSummary.textContent = 'Drinks: ' + drinkNames.join(', ');
-    } else {
-        drinkSummary.textContent = 'Drinks: None';
-    }
-
-    updateDrinkStock();
-
-    // Show selected desserts and reduce their stock
-    const selectedDesserts = document.querySelectorAll('input[name="dessert"]:checked');
-    const dessertNames = [];
-
-    selectedDesserts.forEach(function (dessert) {
-        dessertNames.push(dessert.value);
-        dessertStock[dessert.value] = dessertStock[dessert.value] - 1;
-    });
-
-    if (dessertNames.length > 0) {
-        dessertSummary.textContent = 'Desserts: ' + dessertNames.join(', ');
-    } else {
-        dessertSummary.textContent = 'Desserts: None';
-    }
-
-    updateDessertStock();
-
-    // Display order summary
-    message.textContent = '';
-    orderSummary.textContent = 'Your order type: ' + orderTypeNames[selected.value];
-
-    // Show selected payment method
-    const paymentNames = {
-        'cod': 'Cash on Delivery (COD)',
-        'cash': 'Cash',
-        'online': 'Online Payment'
-    };
-
-    paymentSummary.textContent = 'Payment method: ' + paymentNames[selectedPayment.value];
-
-    if (selected.value === 'delivery') {
-        addressSummary.textContent = 'Delivery address: ' + addressInput.value.trim();
-    } else {
-        addressSummary.textContent = '';
-    }
-
-    // Reduce stock and refresh the labels
-    noodleStock[selectedNoodle.value] = noodleStock[selectedNoodle.value] - 1;
-    updateNoodleStock();
-    updateSpiceOptions();
-});
-
-
-function updatePaymentOptions() {
-    const selected = document.querySelector('input[name="orderType"]:checked');
-
-    // Always clear the old payment choice
-    paymentRadios.forEach(function (radio) {
-        radio.checked = false;
-    });
-
-    if (selected === null) {
-        paymentSection.hidden = true;
-        return;
-    }
-
-    paymentSection.hidden = false;
-    codOption.hidden = selected.value !== 'delivery';
-    cashOption.hidden = selected.value === 'delivery';
-}
 
 
 // Show or hide delivery address
 orderTypeRadios.forEach(function (radio) {
     radio.addEventListener('change', function () {
+        cartMessage.textContent = '';
+        cartMessage.classList.remove('success');
 
         if (radio.value === 'delivery') {
             addressSection.hidden = false;
         } else {
             addressSection.hidden = true;
             addressInput.value = '';
-            addressSummary.textContent = '';
         }
 
-        message.textContent = '';
-        orderSummary.textContent = '';
-        noodleSummary.textContent = '';
-        spiceSummary.textContent = '';
-        addonSummary.textContent = '';
-        drinkSummary.textContent = '';
-        dessertSummary.textContent = '';
-        paymentSummary.textContent = '';
-
-        updatePaymentOptions();
     });
+});
+
+addressInput.addEventListener('input', function () {
+    cartMessage.textContent = '';
+    cartMessage.classList.remove('success');
 });
 
 
@@ -382,7 +286,18 @@ orderTypeRadios.forEach(function (radio) {
 const noodleRadios = document.querySelectorAll('input[name="noodle"]');
 
 noodleRadios.forEach(function (radio) {
-    radio.addEventListener('change', updateSpiceOptions);
+    radio.addEventListener('change', function () {
+        updateSpiceOptions();
+        cartMessage.textContent = '';
+        cartMessage.classList.remove('success');
+    });
+});
+
+document.querySelectorAll('input[name="addon"], input[name="drink"], input[name="dessert"], input[name="spice"]').forEach(function (input) {
+    input.addEventListener('change', function () {
+        cartMessage.textContent = '';
+        cartMessage.classList.remove('success');
+    });
 });
 
 
@@ -396,6 +311,8 @@ categoryButtons.forEach(function (button) {
     });
 });
 
+addToCartButton.addEventListener('click', addSelectionToCart);
+
 // Restore the order type selected on the home page
 const savedOrderType = localStorage.getItem('orderType');
 
@@ -404,7 +321,6 @@ if (savedOrderType !== null) {
 
     if (savedOrderTypeRadio !== null) {
         savedOrderTypeRadio.checked = true;
-        updatePaymentOptions();
 
         if (savedOrderType === 'delivery') {
             addressSection.hidden = false;
