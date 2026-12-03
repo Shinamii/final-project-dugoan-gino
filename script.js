@@ -1,4 +1,46 @@
 
+const continueButton = document.getElementById('continue-btn');
+
+if (continueButton !== null) {
+    const homeMessage = document.getElementById('home-message');
+    const homeAddressSection = document.getElementById('address-section');
+    const homeAddressInput = document.getElementById('address');
+    const orderTypeOptions = document.querySelectorAll('input[name="orderType"]');
+
+    orderTypeOptions.forEach(function (option) {
+        option.addEventListener('change', function () {
+            const isDelivery = option.value === 'delivery';
+            homeAddressSection.hidden = !isDelivery;
+            homeAddressInput.required = isDelivery;
+            homeMessage.textContent = '';
+        });
+    });
+
+    continueButton.addEventListener('click', function () {
+        const selectedOrderType = document.querySelector('input[name="orderType"]:checked');
+
+        if (selectedOrderType === null) {
+            homeMessage.textContent = 'Please choose your order type first.';
+            homeMessage.style.color = '#d0374a';
+            return;
+        }
+
+        if (selectedOrderType.value === 'delivery' && homeAddressInput.value.trim() === '') {
+            homeMessage.textContent = 'Please enter your delivery address.';
+            homeMessage.style.color = '#d0374a';
+            homeAddressInput.focus();
+            return;
+        }
+
+        localStorage.setItem('orderType', selectedOrderType.value);
+        if (selectedOrderType.value === 'delivery') {
+            sessionStorage.setItem('deliveryAddress', homeAddressInput.value.trim());
+        } else {
+            sessionStorage.removeItem('deliveryAddress');
+        }
+        window.location.href = 'order.html#noodles';
+    });
+} else {
 const addressSection = document.getElementById('address-section');
 const addressInput = document.getElementById('address');
 const orderTypeRadios = document.querySelectorAll('input[name="orderType"]');
@@ -346,3 +388,4 @@ const observer = new IntersectionObserver(function (entries) {
 sections.forEach(function (section) {
     observer.observe(section);
 });
+}

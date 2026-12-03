@@ -235,47 +235,6 @@
         <p>&copy; 2026 Build Your Own Bite. All rights reserved.</p>
     </footer>
 
-    <script>
-        const continueButton = document.getElementById('continue-btn');
-        const homeMessage = document.getElementById('home-message');
-        const addressSection = document.getElementById('address-section');
-        const addressInput = document.getElementById('address');
-        const orderTypeOptions = document.querySelectorAll('input[name="orderType"]');
-
-        orderTypeOptions.forEach(function (option) {
-            option.addEventListener('change', function () {
-                const isDelivery = option.value === 'delivery';
-                addressSection.hidden = !isDelivery;
-                addressInput.required = isDelivery;
-                homeMessage.textContent = '';
-            });
-        });
-
-        continueButton.addEventListener('click', function () {
-            const selectedOrderType = document.querySelector('input[name="orderType"]:checked');
-
-            if (selectedOrderType === null) {
-                homeMessage.textContent = 'Please choose your order type first.';
-                homeMessage.style.color = '#d0374a';
-                return;
-            }
-
-            if (selectedOrderType.value === 'delivery' && addressInput.value.trim() === '') {
-                homeMessage.textContent = 'Please enter your delivery address.';
-                homeMessage.style.color = '#d0374a';
-                addressInput.focus();
-                return;
-            }
-
-            localStorage.setItem('orderType', selectedOrderType.value);
-            if (selectedOrderType.value === 'delivery') {
-                sessionStorage.setItem('deliveryAddress', addressInput.value.trim());
-            } else {
-                sessionStorage.removeItem('deliveryAddress');
-            }
-            window.location.href = 'order.html#noodles';
-        });
-    </script>
-
+    <script src="script.js"></script>
 </body>
 </html>
