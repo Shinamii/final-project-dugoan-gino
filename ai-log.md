@@ -71,10 +71,18 @@ listener to multiple radio buttons, and how the hidden property shows or hides a
 - **How I tested it:** I checked the noodle product section to see whether the cards appeared in three columns on desktop. I also checked whether the remaining product cards moved to the next row.
 - **What I learned:** I learned that grid-template-columns: repeat(3, 1fr) creates three equal-width columns, while gap: 16px; adds space between the product cards.
 
-## Entry [#]: [Date]
-- **User story:** [US# and short title]
-- **What I asked:** [Your prompt, or a short summary of it]
-- **What the AI suggested:** [1–2 sentences summarizing the AI's answer]
-- **What I changed or rejected, and why:** [Your decisions in your own words]
-- **How I tested it:** [Which acceptance criteria you checked, and whether each passed]
-- **What I learned:** [One new thing you now understand]
+## Entry 4: November 30, 2026
+- **User story:** US1 - Shopping Cart
+- **What I asked:** I asked the AI to help me create a cart feature for my Build Your Own Bite website where customers can view their selected food items, check their quantities, and see the total price of their orders.
+- **What the AI suggested:**The AI suggested using JavaScript functions to add selected products to the cart, update item quantities, calculate the total price, and display the order summary.
+- **What I changed or rejected, and why:** I kept the suggested cart structure but adjusted the design to match my existing website. I also made sure that the cart displays the correct selected items and their prices.
+- **How I tested it:**  I tested adding different food items to the cart and checked whether the selected products appeared correctly. I also checked if the quantity and total price updated when I added more items.
+- **What I learned:** I learned how JavaScript arrays can store selected products and how functions can calculate the total price based on the items in the cart.
+
+## Entry 5: December 3, 2026
+- **User story:** US1 - Payment Method 
+- **What I asked:** I asked the AI to help me add payment method options to my ordering system, allowing customers to choose between Cash on Delivery (COD), Cash(for walk-in) and Online Payment.
+- **What the AI suggested:**The AI suggested using radio buttons for the payment options and JavaScript to identify the selected payment method and include it in the order summary.
+- **What I changed or rejected, and why:** I kept the three payment options because they are the payment methods I wanted for my website. I also made sure that the selected payment method would appear in the order summary so customers could review their choice before placing an order.
+- **How I tested it:** I selected Cash on Delivery and Online Payment separately to check whether the selected method appeared correctly in the order summary. I also checked whether the system displayed a message when no payment method was selected.
+- **What I learned:** I learned how radio buttons allow users to select one payment option and how JavaScript can retrieve and display the selected value.
