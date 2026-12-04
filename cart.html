@@ -51,6 +51,18 @@
                     <span>Delivery address</span>
                     <strong id="cart-address"></strong>
                 </div>
+                <div id="cart-recipient-name-row" class="summary-row" hidden>
+                    <span>Recipient name</span>
+                    <strong id="cart-recipient-name"></strong>
+                </div>
+                <div id="cart-recipient-phone-row" class="summary-row" hidden>
+                    <span>Recipient phone</span>
+                    <strong id="cart-recipient-phone"></strong>
+                </div>
+                <div id="cart-table-row" class="summary-row" hidden>
+                    <span>Table number</span>
+                    <strong id="cart-table-number"></strong>
+                </div>
                 <div class="summary-total">
                     <span>Total</span>
                     <strong id="cart-total">₱0</strong>
@@ -63,11 +75,30 @@
                     </label>
                     <label id="cash-option" hidden>
                         <input type="radio" name="cart-payment" value="cash">
-                        Cash
+                        Cash (for dine-in or take-out)
                     </label>
                     <label>
                         <input type="radio" name="cart-payment" value="online">
                         Online Payment
+                    </label>
+                </fieldset>
+                <fieldset id="online-payment-options" class="online-payment-options" hidden>
+                    <legend>Choose an online payment service</legend>
+                    <label>
+                        <input type="radio" name="payment-provider" value="gcash">
+                        GCash
+                    </label>
+                    <label>
+                        <input type="radio" name="payment-provider" value="maya">
+                        Maya
+                    </label>
+                    <label>
+                        <input type="radio" name="payment-provider" value="paypal">
+                        PayPal
+                    </label>
+                    <label>
+                        <input type="radio" name="payment-provider" value="others">
+                        Others
                     </label>
                 </fieldset>
                 <p id="checkout-message" class="checkout-message" role="alert"></p>
@@ -91,6 +122,18 @@
                 <div id="confirmation-address-row" hidden>
                     <dt>Delivery address</dt>
                     <dd id="confirmation-address"></dd>
+                </div>
+                <div id="confirmation-recipient-name-row" hidden>
+                    <dt>Recipient name</dt>
+                    <dd id="confirmation-recipient-name"></dd>
+                </div>
+                <div id="confirmation-recipient-phone-row" hidden>
+                    <dt>Recipient phone</dt>
+                    <dd id="confirmation-recipient-phone"></dd>
+                </div>
+                <div id="confirmation-table-row" hidden>
+                    <dt>Table number</dt>
+                    <dd id="confirmation-table-number"></dd>
                 </div>
                 <div class="confirmation-total">
                     <dt>Total</dt>

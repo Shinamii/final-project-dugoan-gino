@@ -1,19 +1,72 @@
 
+function setInlineFieldError(input, errorElement, showError) {
+    errorElement.hidden = !showError;
+    if (showError) {
+        input.setAttribute('aria-invalid', 'true');
+    } else {
+        input.removeAttribute('aria-invalid');
+    }
+}
+
+function updateTableNumberError(input, errorElement, validateOnBlur) {
+    const showError = input.required && !input.checkValidity() &&
+        (validateOnBlur || input.value !== '');
+    setInlineFieldError(input, errorElement, showError);
+}
+
+function updateRecipientPhoneError(input, errorElement, validateCompleteNumber) {
+    const phone = input.value;
+    const invalidPrefix = phone.length > 0 &&
+        (phone[0] !== '0' || (phone.length > 1 && phone[1] !== '9'));
+    const invalidCharacters = /[^0-9]/.test(phone);
+    const invalidLength = phone.length > 11;
+    const incompleteOrInvalid = validateCompleteNumber && !/^09[0-9]{9}$/.test(phone);
+    const showError = input.required &&
+        (invalidCharacters || invalidPrefix || invalidLength || incompleteOrInvalid);
+    setInlineFieldError(input, errorElement, showError);
+}
+
 const continueButton = document.getElementById('continue-btn');
 
 if (continueButton !== null) {
     const homeMessage = document.getElementById('home-message');
     const homeAddressSection = document.getElementById('address-section');
     const homeAddressInput = document.getElementById('address');
+    const homeRecipientNameInput = document.getElementById('recipient-name');
+    const homeRecipientPhoneInput = document.getElementById('recipient-phone');
+    const homeRecipientPhoneError = document.getElementById('recipient-phone-error');
+    const homeTableSection = document.getElementById('table-section');
+    const homeTableInput = document.getElementById('table-number');
+    const homeTableError = document.getElementById('table-number-error');
     const orderTypeOptions = document.querySelectorAll('input[name="orderType"]');
 
     orderTypeOptions.forEach(function (option) {
         option.addEventListener('change', function () {
             const isDelivery = option.value === 'delivery';
+            const isDineIn = option.value === 'dine-in';
             homeAddressSection.hidden = !isDelivery;
             homeAddressInput.required = isDelivery;
+            homeRecipientNameInput.required = isDelivery;
+            homeRecipientPhoneInput.required = isDelivery;
+            homeTableSection.hidden = !isDineIn;
+            homeTableInput.required = isDineIn;
+            setInlineFieldError(homeRecipientPhoneInput, homeRecipientPhoneError, false);
+            setInlineFieldError(homeTableInput, homeTableError, false);
             homeMessage.textContent = '';
         });
+    });
+
+    homeRecipientPhoneInput.addEventListener('input', function () {
+        updateRecipientPhoneError(homeRecipientPhoneInput, homeRecipientPhoneError, false);
+    });
+    homeRecipientPhoneInput.addEventListener('blur', function () {
+        updateRecipientPhoneError(homeRecipientPhoneInput, homeRecipientPhoneError, true);
+    });
+    homeTableInput.addEventListener('input', function () {
+        updateTableNumberError(homeTableInput, homeTableError, false);
+    });
+    homeTableInput.addEventListener('blur', function () {
+        updateTableNumberError(homeTableInput, homeTableError, true);
     });
 
     continueButton.addEventListener('click', function () {
@@ -32,17 +85,54 @@ if (continueButton !== null) {
             return;
         }
 
+        if (selectedOrderType.value === 'delivery' && homeRecipientNameInput.value.trim() === '') {
+            homeMessage.textContent = 'Please enter the recipient name.';
+            homeMessage.style.color = '#d0374a';
+            homeRecipientNameInput.focus();
+            return;
+        }
+
+        if (selectedOrderType.value === 'delivery' && !homeRecipientPhoneInput.checkValidity()) {
+            updateRecipientPhoneError(homeRecipientPhoneInput, homeRecipientPhoneError, true);
+            homeMessage.textContent = '';
+            homeRecipientPhoneInput.focus();
+            return;
+        }
+
+        if (selectedOrderType.value === 'dine-in' &&
+            !homeTableInput.checkValidity()) {
+            updateTableNumberError(homeTableInput, homeTableError, true);
+            homeMessage.textContent = '';
+            homeTableInput.focus();
+            return;
+        }
+
         localStorage.setItem('orderType', selectedOrderType.value);
         if (selectedOrderType.value === 'delivery') {
             sessionStorage.setItem('deliveryAddress', homeAddressInput.value.trim());
+            sessionStorage.setItem('deliveryRecipientName', homeRecipientNameInput.value.trim());
+            sessionStorage.setItem('deliveryRecipientPhone', homeRecipientPhoneInput.value.trim());
         } else {
             sessionStorage.removeItem('deliveryAddress');
+            sessionStorage.removeItem('deliveryRecipientName');
+            sessionStorage.removeItem('deliveryRecipientPhone');
+        }
+        if (selectedOrderType.value === 'dine-in') {
+            sessionStorage.setItem('dineInTableNumber', homeTableInput.value);
+        } else {
+            sessionStorage.removeItem('dineInTableNumber');
         }
         window.location.href = 'order.html#noodles';
     });
 } else {
 const addressSection = document.getElementById('address-section');
 const addressInput = document.getElementById('address');
+const recipientNameInput = document.getElementById('recipient-name');
+const recipientPhoneInput = document.getElementById('recipient-phone');
+const recipientPhoneError = document.getElementById('recipient-phone-error');
+const tableSection = document.getElementById('table-section');
+const tableInput = document.getElementById('table-number');
+const tableError = document.getElementById('table-number-error');
 const orderTypeRadios = document.querySelectorAll('input[name="orderType"]');
 const addToCartButton = document.getElementById('add-to-cart');
 const cartMessage = document.getElementById('cart-message');
@@ -51,22 +141,36 @@ const productCatalog = {
     'buldak-original': { name: 'Buldak 2X Spicy', price: 120, category: 'Noodles', image: 'images/Buldak 2.png' },
     'buldak-carbonara': { name: 'Buldak Cheese', price: 130, category: 'Noodles', image: 'images/buldak cheese.png' },
     'chapagetti': { name: 'Buldak Original', price: 110, category: 'Noodles', image: 'images/Buldak Original.png' },
-    'buldak-carbonara-original': { name: 'Buldak Carbonara', price: 130, category: 'Noodles', image: 'images/Buldak Carbonara.png' },
-    'buldak-jjajang': { name: 'Buldak Jjajang', price: 135, category: 'Noodles', image: 'images/Buldak Jjajang.png' },
-    'buldak-habanero-lime': { name: 'Buldak Habanero Lime', price: 140, category: 'Noodles', image: 'images/Buldak Habanero Lime.png' },
-    'buldak-stew-type': { name: 'Buldak Stew Type', price: 140, category: 'Noodles', image: 'images/Buldak Stew Type.png' },
-    'egg': { name: 'Egg', price: 15, category: 'Add-ons' },
-    'cheese': { name: 'Cheese', price: 20, category: 'Add-ons' },
-    'ham': { name: 'Ham', price: 25, category: 'Add-ons' },
-    'sausage': { name: 'Sausage', price: 25, category: 'Add-ons' },
-    'corn': { name: 'Corn', price: 15, category: 'Add-ons' },
-    'dumplings': { name: 'Dumplings', price: 30, category: 'Add-ons' },
+    'buldak-carbonara-original': { name: 'Buldak Carbonara', price: 130, category: 'Noodles', image: 'images/carbonara.png' },
+    'creamy-carbonara': { name: 'Creamy Carbonara', price: 130, category: 'Noodles', image: 'images/creamy carbonara.png' },
+    'chapaghetti': { name: 'Chapagetti', price: 110, category: 'Noodles', image: 'images/chapaghetti.png' },
+    'buldak-jjajang': { name: 'Buldak Jjajang', price: 135, category: 'Noodles', image: 'images/green.png' },
+    'buldak-habanero-lime': { name: 'Buldak Habanero Lime', price: 140, category: 'Noodles', image: 'images/habanero.png' },
+    'buldak-stew-type': { name: 'Buldak Stew Type', price: 140, category: 'Noodles', image: 'images/stew.png' },
+    'egg': { name: 'Egg', price: 15, category: 'Add-ons', image: 'images/egg.png' },
+    'cheese': { name: 'Cheese', price: 20, category: 'Add-ons', image: 'images/cheese.avif' },
+    'ham': { name: 'Ham', price: 25, category: 'Add-ons', image: 'images/ham.png' },
+    'sausage': { name: 'Sausage', price: 25, category: 'Add-ons', image: 'images/sausage.webp' },
+    'corn': { name: 'Corn', price: 15, category: 'Add-ons', image: 'images/corn.png' },
+    'dumplings': { name: 'Dumplings', price: 30, category: 'Add-ons', image: 'images/dumplings.avif' },
     'iced-tea': { name: 'Iced Tea', price: 45, category: 'Drinks' },
     'cola': { name: 'Cola', price: 40, category: 'Drinks' },
     'bottled-water': { name: 'Bottled Water', price: 20, category: 'Drinks' },
     'ice-cream': { name: 'Ice Cream', price: 50, category: 'Desserts' },
     'leche-flan': { name: 'Leche Flan', price: 55, category: 'Desserts' },
     'brownie': { name: 'Brownie', price: 45, category: 'Desserts' }
+};
+
+const spiceLevels = ['mild', 'medium', 'hot', 'extra-hot', 'extreme'];
+const spiceLevelLimits = {
+    'buldak-original': 'extreme',
+    'buldak-carbonara': 'medium',
+    'chapagetti': 'extra-hot',
+    'buldak-carbonara-original': 'medium',
+    'creamy-carbonara': 'mild',
+    'buldak-jjajang': 'mild',
+    'buldak-habanero-lime': 'extra-hot',
+    'buldak-stew-type': 'extra-hot'
 };
 
 function addSelectionToCart() {
@@ -107,7 +211,7 @@ function addSelectionToCart() {
     }
 
     const selectedSpice = document.querySelector('input[name="spice"]:checked');
-    if (spiceNoodles.includes(selectedNoodle.value) && !selectedSpice) {
+    if (Object.prototype.hasOwnProperty.call(spiceLevelLimits, selectedNoodle.value) && !selectedSpice) {
         cartMessage.textContent = 'Please select a spice level.';
         return;
     }
@@ -119,7 +223,31 @@ function addSelectionToCart() {
         return;
     }
 
-    const cart = JSON.parse(localStorage.getItem('cartItems') || '{"items":[],"orderType":"","address":"","payment":""}');
+    const recipientName = selectedOrderType.value === 'delivery' ? recipientNameInput.value.trim() : '';
+    if (selectedOrderType.value === 'delivery' && !recipientName) {
+        cartMessage.textContent = 'Please enter the recipient name.';
+        recipientNameInput.focus();
+        return;
+    }
+
+    const recipientPhone = selectedOrderType.value === 'delivery' ? recipientPhoneInput.value.trim() : '';
+    if (selectedOrderType.value === 'delivery' && !recipientPhoneInput.checkValidity()) {
+        updateRecipientPhoneError(recipientPhoneInput, recipientPhoneError, true);
+        cartMessage.textContent = '';
+        recipientPhoneInput.focus();
+        return;
+    }
+
+    const tableNumber = selectedOrderType.value === 'dine-in' ? tableInput.value.trim() : '';
+    if (selectedOrderType.value === 'dine-in' &&
+        !tableInput.checkValidity()) {
+        updateTableNumberError(tableInput, tableError, true);
+        cartMessage.textContent = '';
+        tableInput.focus();
+        return;
+    }
+
+    const cart = JSON.parse(localStorage.getItem('cartItems') || '{"items":[],"orderType":"","address":"","recipientName":"","recipientPhone":"","tableNumber":"","payment":""}');
     for (const item of items) {
         const alreadyInCart = cart.items
             .filter(function (cartItem) { return cartItem.id === item.id; })
@@ -141,6 +269,9 @@ function addSelectionToCart() {
 
     cart.orderType = orderTypeNames[selectedOrderType.value];
     cart.address = address;
+    cart.recipientName = recipientName;
+    cart.recipientPhone = recipientPhone;
+    cart.tableNumber = tableNumber;
     localStorage.setItem('cartItems', JSON.stringify(cart));
 
     document.querySelectorAll('input[name="noodle"], input[name="spice"], input[name="addon"], input[name="drink"], input[name="dessert"]').forEach(function (input) {
@@ -162,6 +293,8 @@ const defaultStock = {
     'buldak-carbonara': 10,
     'chapagetti': 10,
     'buldak-carbonara-original': 10,
+    'creamy-carbonara': 10,
+    'chapaghetti': 10,
     'buldak-jjajang': 10,
     'buldak-habanero-lime': 10,
     'buldak-stew-type': 10,
@@ -186,9 +319,12 @@ const drinkStock = stock;
 const dessertStock = stock;
 
 const noodleNames = {
-    'buldak-original': 'Buldak Original',
-    'buldak-carbonara': 'Buldak Carbonara',
-    'chapagetti': 'Chapagetti'
+    'buldak-original': 'Buldak 2X Spicy',
+    'buldak-carbonara': 'Buldak Cheese',
+    'chapagetti': 'Buldak Original',
+    'buldak-carbonara-original': 'Buldak Carbonara',
+    'creamy-carbonara': 'Creamy Carbonara',
+    'chapaghetti': 'Chapagetti'
 };
 
 const spiceNames = {
@@ -259,19 +395,19 @@ updateAddonStock();
 updateDrinkStock();
 updateDessertStock();
 
-const spiceNoodles = ['buldak-original', 'buldak-carbonara'];
-
 function updateSpiceOptions() {
     const selectedNoodle = document.querySelector('input[name="noodle"]:checked');
     const spiceRadios = document.querySelectorAll('input[name="spice"]');
+    const spiceFieldset = document.getElementById('spice-level-options');
+    const maximumLevel = selectedNoodle === null ? undefined : spiceLevelLimits[selectedNoodle.value];
+    const maximumIndex = maximumLevel === undefined ? -1 : spiceLevels.indexOf(maximumLevel);
+    spiceFieldset.hidden = maximumIndex < 0;
 
-    const allowsSpice = selectedNoodle !== null && spiceNoodles.includes(selectedNoodle.value);
-
-    spiceRadios.forEach(function (radio) {
-        if (allowsSpice) {
-            radio.disabled = false;
-        } else {
-            radio.disabled = true;
+    spiceRadios.forEach(function (radio, index) {
+        const isAvailable = index <= maximumIndex;
+        radio.disabled = !isAvailable;
+        radio.parentElement.hidden = !isAvailable;
+        if (!isAvailable) {
             radio.checked = false;
         }
     });
@@ -302,25 +438,57 @@ updateSpiceOptions();
 
 
 
-// Show or hide delivery address
+// Show the detail field required for the selected order type.
 orderTypeRadios.forEach(function (radio) {
     radio.addEventListener('change', function () {
         cartMessage.textContent = '';
         cartMessage.classList.remove('success');
 
-        if (radio.value === 'delivery') {
-            addressSection.hidden = false;
-        } else {
-            addressSection.hidden = true;
-            addressInput.value = '';
-        }
+        const isDelivery = radio.value === 'delivery';
+        const isDineIn = radio.value === 'dine-in';
+        addressSection.hidden = !isDelivery;
+        addressInput.required = isDelivery;
+        recipientNameInput.required = isDelivery;
+        recipientPhoneInput.required = isDelivery;
+        tableSection.hidden = !isDineIn;
+        tableInput.required = isDineIn;
+        setInlineFieldError(recipientPhoneInput, recipientPhoneError, false);
+        setInlineFieldError(tableInput, tableError, false);
 
+        if (!isDelivery) {
+            addressInput.value = '';
+            recipientNameInput.value = '';
+            recipientPhoneInput.value = '';
+        }
+        if (!isDineIn) {
+            tableInput.value = '';
+        }
     });
 });
 
 addressInput.addEventListener('input', function () {
     cartMessage.textContent = '';
     cartMessage.classList.remove('success');
+});
+
+[recipientNameInput, recipientPhoneInput].forEach(function (input) {
+    input.addEventListener('input', function () {
+        cartMessage.textContent = '';
+        cartMessage.classList.remove('success');
+    });
+});
+
+recipientPhoneInput.addEventListener('input', function () {
+    updateRecipientPhoneError(recipientPhoneInput, recipientPhoneError, false);
+});
+recipientPhoneInput.addEventListener('blur', function () {
+    updateRecipientPhoneError(recipientPhoneInput, recipientPhoneError, true);
+});
+tableInput.addEventListener('input', function () {
+    updateTableNumberError(tableInput, tableError, false);
+});
+tableInput.addEventListener('blur', function () {
+    updateTableNumberError(tableInput, tableError, true);
 });
 
 
@@ -366,7 +534,16 @@ if (savedOrderType !== null) {
 
         if (savedOrderType === 'delivery') {
             addressSection.hidden = false;
+            addressInput.required = true;
+            recipientNameInput.required = true;
+            recipientPhoneInput.required = true;
             addressInput.value = sessionStorage.getItem('deliveryAddress') || '';
+            recipientNameInput.value = sessionStorage.getItem('deliveryRecipientName') || '';
+            recipientPhoneInput.value = sessionStorage.getItem('deliveryRecipientPhone') || '';
+        } else if (savedOrderType === 'dine-in') {
+            tableSection.hidden = false;
+            tableInput.required = true;
+            tableInput.value = sessionStorage.getItem('dineInTableNumber') || '';
         }
     }
 }

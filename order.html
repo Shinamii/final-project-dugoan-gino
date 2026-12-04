@@ -63,9 +63,21 @@
     </div>
 </fieldset>
 
+<div id="table-section" hidden>
+    <label for="table-number">Table number</label>
+    <input type="number" id="table-number" name="tableNumber" min="1" max="10" step="1" placeholder="Enter your table number" inputmode="numeric" aria-describedby="table-number-hint table-number-error">
+    <small id="table-number-hint" class="table-number-hint">Table numbers are limited to 1-10.</small>
+    <small id="table-number-error" class="field-error" hidden>Enter a table number from 1 to 10.</small>
+</div>
+
 <div id="address-section" hidden>
     <label for="address">Delivery address</label>
-    <input type="text" id="address" name="address">
+    <input type="text" id="address" name="address" placeholder="Enter street, barangay, and city" autocomplete="street-address">
+    <label for="recipient-name">Recipient name</label>
+    <input type="text" id="recipient-name" name="recipientName" placeholder="Enter recipient's name" autocomplete="name">
+    <label for="recipient-phone">Recipient phone number</label>
+    <input type="tel" id="recipient-phone" name="recipientPhone" placeholder="09XXXXXXXXX" autocomplete="tel" inputmode="numeric" pattern="09[0-9]{9}" minlength="11" maxlength="11" aria-describedby="recipient-phone-error">
+    <small id="recipient-phone-error" class="field-error" hidden>Use digits only; enter 11 digits starting with 09.</small>
 </div>
 
         <section id="noodles">
@@ -81,7 +93,7 @@
             <img src="images/Buldak 2.png" alt="Buldak 2X Spicy">
             <div class="product-info">
                 <h3>Buldak 2X Spicy <span id="buldak-original-stock"></span></h3>
-                <p>Extra spicy chicken noodles for those who love intense heat.</p>
+                <p>Extremely spicy chicken noodles for those who love intense heat.</p>
                 <p class="price">₱120</p>
             </div>
         </label>
@@ -92,7 +104,7 @@
             <img src="images/buldak cheese.png" alt="Buldak Cheese">
             <div class="product-info">
                 <h3>Buldak Cheese <span id="buldak-carbonara-stock"></span></h3>
-                <p>Spicy chicken noodles with a rich and creamy cheese flavor.</p>
+                <p>Medium-spicy chicken noodles with a rich, creamy cheese flavor.</p>
                 <p class="price">₱130</p>
             </div>
         </label>
@@ -103,7 +115,7 @@
             <img src="images/Buldak Original.png" alt="Buldak Original">
             <div class="product-info">
                 <h3>Buldak Original <span id="chapagetti-stock"></span></h3>
-                <p>Classic Korean spicy chicken noodles with a bold flavor.</p>
+                <p>Very spicy chicken noodles with a bold, classic flavor.</p>
                 <p class="price">₱110</p>
             </div>
         </label>
@@ -114,47 +126,69 @@
             <img src="images/carbonara.png" alt="Buldak Carbonara">
             <div class="product-info">
                 <h3>Buldak Carbonara</h3>
-                <p>Creamy carbonara-style noodles with a spicy chicken taste.</p>
+                <p>Mild-to-medium spice with a creamy carbonara flavor.</p>
                 <p class="price">₱130</p>
             </div>
         </label>
 
         <!-- PRODUCT 5 -->
         <label class="product-card">
-            <input type="radio" id="buldak-jjajang" name="noodle" value="buldak-jjajang">
-            <img src="images/green.png" alt="Buldak Jjajang">
+            <input type="radio" id="creamy-carbonara" name="noodle" value="creamy-carbonara">
+            <img src="images/creamy carbonara.png" alt="Creamy Carbonara">
             <div class="product-info">
-                <h3>Buldak Jjajang</h3>
-                <p>Spicy stir-fried noodles with a savory Korean black bean flavor.</p>
-                <p class="price">₱135</p>
+                <h3>Creamy Carbonara <span id="creamy-carbonara-stock"></span></h3>
+                <p>Our mildest noodle, with a smooth, creamy carbonara flavor.</p>
+                <p class="price">₱130</p>
             </div>
         </label>
 
         <!-- PRODUCT 6 -->
         <label class="product-card">
-            <input type="radio" id="buldak-habanero-lime" name="noodle" value="buldak-habanero-lime">
-            <img src="images/habanero.png" alt="Buldak Habanero Lime">
+            <input type="radio" id="chapaghetti" name="noodle" value="chapaghetti">
+            <img src="images/chapaghetti.png" alt="Chapagetti">
             <div class="product-info">
-                <h3>Buldak Habanero Lime</h3>
-                <p>Fiery chicken noodles with a tangy habanero and lime flavor.</p>
-                <p class="price">₱140</p>
+                <h3>Chapagetti <span id="chapaghetti-stock"></span></h3>
+                <p>Not spicy, with savory Korean black bean sauce.</p>
+                <p class="price">₱110</p>
             </div>
         </label>
 
         <!-- PRODUCT 7 -->
         <label class="product-card">
+            <input type="radio" id="buldak-jjajang" name="noodle" value="buldak-jjajang">
+            <img src="images/green.png" alt="Buldak Jjajang">
+            <div class="product-info">
+                <h3>Buldak Jjajang</h3>
+                <p>Mild-spiced stir-fried noodles with savory Korean black bean flavor.</p>
+                <p class="price">₱135</p>
+            </div>
+        </label>
+
+        <!-- PRODUCT 8 -->
+        <label class="product-card">
+            <input type="radio" id="buldak-habanero-lime" name="noodle" value="buldak-habanero-lime">
+            <img src="images/habanero.png" alt="Buldak Habanero Lime">
+            <div class="product-info">
+                <h3>Buldak Habanero Lime</h3>
+                <p>Very spicy chicken noodles with a tangy habanero and lime flavor.</p>
+                <p class="price">₱140</p>
+            </div>
+        </label>
+
+        <!-- PRODUCT 9 -->
+        <label class="product-card">
             <input type="radio" id="buldak-stew-type" name="noodle" value="buldak-stew-type">
             <img src="images/stew.png" alt="Buldak Stew Type">
             <div class="product-info">
                 <h3>Buldak Stew Type</h3>
-                <p>Spicy chicken noodles served in a rich and flavorful broth.</p>
+                <p>Hot to very spicy chicken noodles in a rich, flavorful broth.</p>
                 <p class="price">₱140</p>
             </div>
         </label>
 
     </div>
 </fieldset>
-            <fieldset>
+            <fieldset id="spice-level-options" hidden>
                 <legend>Choose your spice level</legend>
 
                 <div>
@@ -187,34 +221,60 @@
             <fieldset>
                 <legend>Choose your add-ons (optional)</legend>
 
-                <div>
-                    <input type="checkbox" id="egg" name="addon" value="egg">
-                    <label for="egg">Egg <span class="option-price">₱15</span> <span id="egg-stock"></span></label>
-                </div>
+                <div class="addon-grid">
+                    <label class="addon-card" for="egg">
+                        <input type="checkbox" id="egg" name="addon" value="egg">
+                        <img src="images/egg.png" alt="Egg">
+                        <span class="addon-details">
+                            <span class="addon-name">Egg</span>
+                            <span class="addon-meta"><span class="option-price">₱15</span> <span id="egg-stock"></span></span>
+                        </span>
+                    </label>
 
-                <div>
-                    <input type="checkbox" id="cheese" name="addon" value="cheese">
-                    <label for="cheese">Cheese <span class="option-price">₱20</span> <span id="cheese-stock"></span></label>
-                </div>
+                    <label class="addon-card" for="cheese">
+                        <input type="checkbox" id="cheese" name="addon" value="cheese">
+                        <img src="images/cheese.avif" alt="Cheese">
+                        <span class="addon-details">
+                            <span class="addon-name">Cheese</span>
+                            <span class="addon-meta"><span class="option-price">₱20</span> <span id="cheese-stock"></span></span>
+                        </span>
+                    </label>
 
-                <div>
-                    <input type="checkbox" id="ham" name="addon" value="ham">
-                    <label for="ham">Ham <span class="option-price">₱25</span> <span id="ham-stock"></span></label>
-                </div>
+                    <label class="addon-card" for="ham">
+                        <input type="checkbox" id="ham" name="addon" value="ham">
+                        <img src="images/ham.png" alt="Ham">
+                        <span class="addon-details">
+                            <span class="addon-name">Ham</span>
+                            <span class="addon-meta"><span class="option-price">₱35</span> <span id="ham-stock"></span></span>
+                        </span>
+                    </label>
 
-                <div>
-                    <input type="checkbox" id="sausage" name="addon" value="sausage">
-                    <label for="sausage">Sausage <span class="option-price">₱25</span> <span id="sausage-stock"></span></label>
-                </div>
+                    <label class="addon-card" for="sausage">
+                        <input type="checkbox" id="sausage" name="addon" value="sausage">
+                        <img src="images/sausage.webp" alt="Sausage">
+                        <span class="addon-details">
+                            <span class="addon-name">Sausage</span>
+                            <span class="addon-meta"><span class="option-price">₱25</span> <span id="sausage-stock"></span></span>
+                        </span>
+                    </label>
 
-                <div>
-                    <input type="checkbox" id="corn" name="addon" value="corn">
-                    <label for="corn">Corn <span class="option-price">₱15</span> <span id="corn-stock"></span></label>
-                </div>
+                    <label class="addon-card" for="corn">
+                        <input type="checkbox" id="corn" name="addon" value="corn">
+                        <img src="images/corn.png" alt="Corn">
+                        <span class="addon-details">
+                            <span class="addon-name">Corn</span>
+                            <span class="addon-meta"><span class="option-price">₱20</span> <span id="corn-stock"></span></span>
+                        </span>
+                    </label>
 
-                <div>
-                    <input type="checkbox" id="dumplings" name="addon" value="dumplings">
-                    <label for="dumplings">Dumplings <span class="option-price">₱30</span> <span id="dumplings-stock"></span></label>
+                    <label class="addon-card" for="dumplings">
+                        <input type="checkbox" id="dumplings" name="addon" value="dumplings">
+                        <img src="images/dumplings.avif" alt="Dumplings">
+                        <span class="addon-details">
+                            <span class="addon-name">Dumplings</span>
+                            <span class="addon-meta"><span class="option-price">₱30</span> <span id="dumplings-stock"></span></span>
+                        </span>
+                    </label>
                 </div>
 
             </fieldset>

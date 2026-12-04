@@ -205,6 +205,21 @@
 
         </fieldset>
 
+        <!-- Dine-in table number -->
+        <div id="table-section" hidden>
+            <label for="table-number">Table number</label>
+            <input type="number"
+                   id="table-number"
+                   name="tableNumber"
+                   min="1"
+                   max="10"
+                   step="1"
+                   placeholder="Enter your table number"
+                   inputmode="numeric"
+                   aria-describedby="table-number-hint table-number-error">
+            <small id="table-number-hint" class="table-number-hint">Table numbers are limited to 1-10.</small>
+            <small id="table-number-error" class="field-error" hidden>Enter a table number from 1 to 10.</small>
+        </div>
 
         <!-- Delivery Address -->
         <div id="address-section" hidden>
@@ -216,6 +231,26 @@
                    name="address"
                    placeholder="Enter street, barangay, and city"
                    autocomplete="street-address">
+
+            <label for="recipient-name">Recipient name</label>
+            <input type="text"
+                   id="recipient-name"
+                   name="recipientName"
+                   placeholder="Enter recipient's name"
+                   autocomplete="name">
+
+            <label for="recipient-phone">Recipient phone number</label>
+            <input type="tel"
+                   id="recipient-phone"
+                   name="recipientPhone"
+                   placeholder="09XXXXXXXXX"
+                   autocomplete="tel"
+                   inputmode="numeric"
+                   pattern="09[0-9]{9}"
+                   minlength="11"
+                   maxlength="11"
+                   aria-describedby="recipient-phone-error">
+            <small id="recipient-phone-error" class="field-error" hidden>Use digits only; enter 11 digits starting with 09.</small>
 
         </div>
 
