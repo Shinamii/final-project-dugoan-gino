@@ -3,14 +3,15 @@ Build Your Own Bite is a web-based noodle ordering system designed to let custom
 conveniently place orders for delivery, dine-in, or takeout.
 
 ## Problem
-Customers in Manolo Fortich experience long waiting lines and confusing food orders, 
+Customers experience long waiting lines and confusing food orders, 
 especially during peek hours.
-
 Build Your Own Bite helps customers customize and place their food orders easily through 
 a web-based system.
 
 ## Target Users
-Delivery Customer; Walk-in Customer
+- Students: Our website is designed for students who wants to order food quickly and connveniently, especialy during busy school days.
+
+- Families: Our website helps families conveniently order food for their household by allowing them to choose meals and customize their orders online
 
 ## Solution
 Build Your Own Bite provides an easy-to-use online noodle ordering system where customers can choose their preferred 
