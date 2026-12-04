@@ -85,4 +85,8 @@ listener to multiple radio buttons, and how the hidden property shows or hides a
 - **What the AI suggested:**The AI suggested using radio buttons for the payment options and JavaScript to identify the selected payment method and include it in the order summary.
 - **What I changed or rejected, and why:** I kept the three payment options because they are the payment methods I wanted for my website. I also made sure that the selected payment method would appear in the order summary so customers could review their choice before placing an order.
 - **How I tested it:** I selected Cash on Delivery and Online Payment separately to check whether the selected method appeared correctly in the order summary. I also checked whether the system displayed a message when no payment method was selected.
+<<<<<<< HEAD
 - **What I learned:** I learned how radio buttons allow users to select one payment option and how JavaScript can retrieve and display the selected value.
+=======
+- **What I learned:** I learned how radio buttons allow users to select one payment option and how JavaScript can retrieve and display the selected value.
+>>>>>>> 6d7f98946a3f1e3475070fd219cba449ec08867c

@@ -42,4 +42,8 @@ Sheena Dugoan  –  Developer
 Angelica Gino - Designer
 
 ## Live Link
+<<<<<<< HEAD
 https://shinamii.github.io/final-project-dugoan-gino/
+=======
+https://github.com/Shinamii/final-project-dugoan-gino.git
+>>>>>>> 6d7f98946a3f1e3475070fd219cba449ec08867c
